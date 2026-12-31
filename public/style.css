@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{--red:#b73429;--gold:#bd9147;--paper:#fffaf0;color:#222e39;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#335367,#132937 85%);min-height:100svh;display:grid;place-items:center}
+main{text-align:center;padding:20px 0}
+.stage{position:relative;width:min(88vw,calc((100svh - 116px)/1.48),510px);min-width:min(290px,88vw);aspect-ratio:100/148;perspective:1500px;container-type:inline-size}
+.card,.face{position:absolute;inset:0}
+.card{transition:transform .85s cubic-bezier(.25,.7,.23,1);transform-style:preserve-3d;cursor:pointer}
+.turned,.back{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:radial-gradient(ellipse at 72% 25%,#fffef8,transparent 80%),var(--paper);box-shadow:0 20px 42px #06121f66,0 2px 3px #0003;border-radius:2px}
+.face:after{content:"";position:absolute;inset:3cqw;border:1px solid #bb934d88;pointer-events:none}
+.face>div,.face>h1{position:absolute}
+.stamp{top:8%;left:9%;width:17cqw;height:21cqw;background:#f4dfaf;outline:1px dashed var(--gold);outline-offset:3px;color:#863425;font:bold 2.5cqw Georgia,serif}
+.ram{display:grid;place-items:center;height:16cqw;font-size:11cqw}
+.ram img{width:90%;max-height:15cqw}
+.post{left:20%;top:14%;border:3px double;border-radius:50%;width:18cqw;height:18cqw;display:grid;align-content:center;transform:rotate(-17deg);font:2.3cqw/1.55 Georgia,serif;color:#273c47a8}
+.post b{border-block:1px solid;font-size:2.6cqw}
+.year{right:9%;top:8%;display:flex;gap:1cqw;color:var(--red)}
+.year i{border:1px solid;width:7cqw;font:5cqw/1.65 Georgia}
+.label{right:9%;top:19%;color:var(--red);font-size:3.3cqw;border-block:1px solid;padding:.4cqw 1cqw}
+#recipient,.sender,.date,h1{writing-mode:vertical-rl;white-space:pre;letter-spacing:.2em}
+#recipient{left:50%;top:50%;transform:translate(-50%,-50%);font-weight:600}
+#address{top:27%;left:67%;width:24%;height:48%;writing-mode:vertical-rl;text-align:left;overflow-wrap:anywhere;font-size:3.5cqw;line-height:1.65}
+.sender{left:14%;bottom:13%;font-size:4.7cqw}
+.seal{left:8%;bottom:13%;font-size:2.3cqw;writing-mode:vertical-rl;border:1px solid;padding:.45cqw;color:var(--red);transform:rotate(-6deg)}
+.flowers{bottom:11%;right:8%;width:25%;height:18%;color:var(--red)}
+em{position:absolute;font:12cqw/1 serif;right:0;top:0;transform:rotate(16deg)}
+em:nth-child(2){right:44%;top:35%;font-size:14cqw;color:var(--gold)}
+em:last-child{top:62%;right:6%;font-size:7cqw}
+.waves{inset:auto 0 0;height:8cqw;background:repeating-radial-gradient(circle at 50% 100%,transparent 0 1cqw,#be92488c 1.1cqw 1.3cqw,transparent 1.4cqw 2cqw) 0 0/16cqw 8cqw}
+.sun{background:#c43f30;top:7%;right:6%;width:22cqw;aspect-ratio:1;border-radius:50%}
+h1{margin:0;right:10%;top:26%;font-size:10cqw;letter-spacing:.23em}
+.date{right:25%;top:39%;font-size:3.3cqw}
+.album{top:8%;left:8%;width:55%;height:52%;outline:1px solid var(--gold);outline-offset:1cqw}
+.album img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .85s}
+.album img.active{opacity:1}
+.controls{top:61%;left:8%;width:55%;display:flex;justify-content:center}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
+.controls button{min-width:44px;min-height:44px;font: max(13px,3cqw) Georgia;letter-spacing:.1em}
+.message{inset:72% 7% 9%;display:grid;place-items:center;font-size:3.9cqw;line-height:2}
+.message p{margin:0;white-space:pre-line}
+.message img{position:absolute;width:100%;height:100%;object-fit:contain}
+#flip{color:#fff6e5;margin-top:18px;letter-spacing:.14em;font-size:15px;min-height:44px;border-bottom:1px solid #e9cf9588}
+button:hover{opacity:.75}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
