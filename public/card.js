@@ -25,12 +25,15 @@ sheep.src = 'sheep.svg';
 const photos = [...document.querySelectorAll('.album img')];
 let reverse = false, index = 0, timer;
 let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-function advance() {
-  index = (index + 1) % photos.length;
+function showPhoto(index) {
   photos.forEach((photo, i) => {
     photo.classList.toggle('active', index === i);
     photo.setAttribute('aria-hidden', String(index !== i));
   });
+}
+function advance() {
+  index = (index + 1) % photos.length;
+  showPhoto(index);
 }
 function schedule() {
   clearInterval(timer);
@@ -54,5 +57,5 @@ $('.album').onclick = () => {
   schedule();
 };
 document.addEventListener('visibilitychange', schedule);
-photos[1].setAttribute('aria-hidden','true');
+showPhoto(index);
 schedule();

@@ -1,12 +1,12 @@
 *{box-sizing:border-box}
 :root{--red:#b73429;--gold:#bd9147;--paper:#fff;color:#222e39;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif}
-body{margin:0;background:radial-gradient(ellipse at 50% 35%,#335367,#132937 85%);min-height:100svh;display:grid;place-items:center}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#fff9ef,#ffe1bf 85%);min-height:100svh;display:grid;place-items:center}
 main{text-align:center;padding:20px 0}
 .stage{position:relative;width:min(88vw,calc((100svh - 116px)/1.48),510px);min-width:min(290px,88vw);aspect-ratio:100/148;perspective:1500px;container-type:inline-size}
 .card,.face{position:absolute;inset:0}
 .card{transition:transform .85s cubic-bezier(.25,.7,.23,1);transform-style:preserve-3d;cursor:pointer}
 .turned,.back{transform:rotateY(180deg)}
-.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);box-shadow:0 20px 42px #06121f66,0 2px 3px #0003;border-radius:2px}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);box-shadow:0 20px 42px #ad561b2b,0 2px 3px #8c48121f;border-radius:2px}
 .face:after{content:"";position:absolute;inset:3cqw;border:1px solid #bb934d88;pointer-events:none}
 .face>div,.face>h1{position:absolute}
 .stamp{top:8%;left:9%;width:17cqw;height:21cqw;background:#f4dfaf;outline:1px dashed var(--gold);outline-offset:3px;color:#863425;font:bold 2.5cqw Georgia,serif}
@@ -39,6 +39,6 @@ button{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
 .message{inset:64% 5% 8%;display:grid;place-items:center;font-size:3.9cqw;line-height:2}
 .message p{margin:0;white-space:pre-line}
 .message img{position:absolute;width:100%;height:100%;object-fit:contain}
-#flip{color:#fff6e5;margin-top:18px;letter-spacing:.14em;font-size:15px;min-height:44px;border-bottom:1px solid #e9cf9588}
+#flip{color:#91381f;margin-top:18px;letter-spacing:.14em;font-size:15px;min-height:44px;border-bottom:1px solid #b86c3599}
 #flip:hover{opacity:.75}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -2,9 +2,21 @@
 
 坪井一馬の令和九年の年賀状．スマートフォンとPC向けの静的サイトです．
 
-## まず開く
+## Cloudflareへのデプロイ前に手元で確認する
 
-ZIPを展開し，public/index.html をSafariやChromeで開きます．はがきか下のボタンを押すと裏返ります．写真は3秒ごとに切り替わり，写真を押すと一時停止，再度押すと次の写真から再開します．端末で視差効果の軽減を設定している場合は写真を押して開始します．
+見た目をすぐに確認するには，`public/index.html` をSafariやChromeで開きます．ZIPで入手した場合は先に展開してください．
+
+### ローカルサーバーで確認する（推奨）
+
+Python 3が使える環境で，このREADMEがあるディレクトリから次のコマンドを実行します．
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory public
+```
+
+ターミナルを開いたまま，同じPCのブラウザで [http://127.0.0.1:8000/](http://127.0.0.1:8000/) にアクセスします．ファイルを編集したら保存してページを再読み込みします．確認が終わったらターミナルで `Ctrl+C` を押して停止します．
+
+羊の切手も公開時と同じ素材で確認するには，事前に `sh build.sh` を実行してSVGを取得します．取得前は 🐏 が表示されます．PythonのサーバーではCloudflare Pagesの `public/_headers` は適用されません．
 
 ## 宛名とメッセージ
 
@@ -18,6 +30,4 @@ public/config.js の引用符内を書き換えます．
 
 ## 素材
 
-未年の切手には LadyofHats 作 [Sheep clipart 01.svg](https://commons.wikimedia.org/wiki/File:Sheep_clipart_01.svg)（[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)）を使用します．sh build.sh が公開時に取得し，サイト内から配信します．ZIPにSVG本体は含みません．取得前や失敗時は端末標準の 🐏 を表示します．Macでは手元でも同じコマンドで取得できます．
-
-写真は本人提供の写真に対応するJPEGから撮影メタデータを除いたものです．CC0は羊の素材にのみ適用されます．
+未年の切手には LadyofHats さま作 [Sheep clipart 01.svg](https://commons.wikimedia.org/wiki/File:Sheep_clipart_01.svg)（[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)）を使用しております．sh build.sh が公開時に取得し，サイト内から配信します．取得前や失敗時は端末標準の 🐏 を表示します．Macでは手元でも同じコマンドで取得できます．CC0は羊の素材にのみ適用されます．
