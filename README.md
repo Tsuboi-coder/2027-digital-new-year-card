@@ -1,4 +1,4 @@
-# Digital New Year Card 2027
+# 2027-digital-new-year-card
 
 坪井一馬の令和九年の年賀状．スマートフォンとPC向けの静的サイトです．
 
