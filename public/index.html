@@ -5,6 +5,18 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>令和九年の年賀状｜坪井一馬</title>
 <link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- 紙の白を透明にし、薄い筆跡ほど半透明の黒にする -->
+<filter id="ink-filter" color-interpolation-filters="sRGB">
+<feColorMatrix values="0 0 0 0 0
+                       0 0 0 0 0
+                       0 0 0 0 0
+                      -1 -1 -1 0 2.84"/>
+<feComposite in2="SourceGraphic" operator="in"/>
+</filter>
+</defs>
+</svg>
 <main>
 <div class="stage">
 <div class="card">
@@ -14,7 +26,8 @@
 <div class="year" aria-label="2027"><i>2</i><i>0</i><i>2</i><i>7</i></div>
 <div class="label">年 賀</div>
 <div id="address"></div>
-<div id="recipient">皆さまへ</div>
+<div id="recipient"></div>
+<img class="handwriting" id="titlepage" src="handwriting-messages/titlepage.png" alt="ディジタル年賀状">
 <div class="sender">坪井 一馬</div>
 <div class="seal">坪井</div>
 <div class="flowers" aria-hidden="true"><em>✿</em><em>❀</em><em>✿</em></div>
@@ -24,15 +37,11 @@
 <div class="sun"></div>
 <div class="date">令和九年　元旦</div>
 <h1>謹賀新年</h1>
-<div class="album">
+<button class="album" type="button" aria-label="写真を一時停止">
 <img class="active" src="photos/talk.jpg" alt="マイクを手に発表する坪井一馬">
 <img src="photos/smile.jpg" alt="ジョッキを手に笑顔でピース">
-</div>
-<div class="controls">
-<button id="next" aria-label="次の写真"><span id="count">01 / 02</span>　→</button>
-<button id="play" aria-label="一時停止">Ⅱ</button>
-</div>
-<div class="message"><p id="greeting"></p><img id="ink" hidden alt=""></div>
+</button>
+<div class="message"><p id="greeting"></p><img class="handwriting" id="ink" hidden alt=""></div>
 <div class="waves"></div>
 </section>
 </div>

@@ -1,9 +1,12 @@
 const $ = selector => document.querySelector(selector);
 const settings = window.cardSettings;
 const recipient = new URLSearchParams(location.hash.slice(1)).get('to')?.trim() || settings.recipient;
-const letters = Array.from(recipient).slice(0, 24);
-$('#recipient').textContent = letters.join('');
-$('#recipient').style.fontSize = Math.min(8.6, 73 / letters.length) + 'cqw';
+if (recipient) {
+  $('#titlepage').hidden = true;
+  const letters = Array.from(recipient).slice(0, 24);
+  $('#recipient').textContent = letters.join('');
+  $('#recipient').style.fontSize = Math.min(8.6, 73 / letters.length) + 'cqw';
+}
 $('#address').textContent = settings.address;
 $('#greeting').textContent = settings.greeting;
 if (settings.handwriting) {
@@ -28,12 +31,10 @@ function advance() {
     photo.classList.toggle('active', index === i);
     photo.setAttribute('aria-hidden', String(index !== i));
   });
-  $('#count').textContent = '0' + (index + 1) + ' / 02';
 }
 function schedule() {
   clearInterval(timer);
-  $('#play').textContent = playing ? 'Ⅱ' : '▶';
-  $('#play').setAttribute('aria-label', playing ? '一時停止' : '再生');
+  $('.album').setAttribute('aria-label', playing ? '写真を一時停止' : '写真を再生');
   if (reverse && playing && !document.hidden)
     timer = setInterval(advance, Math.max(2, settings.seconds) * 1000);
 }
@@ -47,8 +48,11 @@ function flip() {
 }
 $('#flip').onclick = flip;
 $('.card').onclick = e => { if (!e.target.closest('button')) flip(); };
-$('#play').onclick = () => { playing = !playing; schedule(); };
-$('#next').onclick = () => { advance(); schedule(); };
+$('.album').onclick = () => {
+  playing = !playing;
+  if (playing) advance();
+  schedule();
+};
 document.addEventListener('visibilitychange', schedule);
 photos[1].setAttribute('aria-hidden','true');
 schedule();
