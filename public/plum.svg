@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250">
+<defs>
+ <g id="ume">
+  <circle cy="-12" r="10"/><circle cx="11.4" cy="-3.7" r="10"/><circle cx="7" cy="9.7" r="10"/><circle cx="-7" cy="9.7" r="10"/><circle cx="-11.4" cy="-3.7" r="10"/>
+  <path stroke="#eab959" stroke-width="2" d="M0 0V-10M0 0l10-3M0 0l6 8M0 0l-6 8M0 0l-10-3"/>
+  <circle r="4" fill="#f6cc72"/>
+ </g>
+</defs>
+<path fill="none" stroke="#dca958" stroke-width="2" d="M-5 165H85a5 5 0 0 0 0-10H51a5 5 0 0 1 0-10H177a5 5 0 0 1 0 10h-50a5 5 0 0 0 0 10h99"/>
+<path fill="#ab692e" d="M-10 138Q50 85 100 66L153 0H148L98 58 29 91 52 38 21 94-10 107ZM78 72L174 53 249 70 175 57 74 80Z"/>
+<use href="#ume" transform="translate(34 88) rotate(14) scale(1.5)" fill="#c73527"/>
+<use href="#ume" transform="translate(89 63) rotate(-15)" fill="#fff"/>
+<use href="#ume" transform="translate(135 23) scale(.7)" fill="#d14b37"/>
+<use href="#ume" transform="translate(185 56) rotate(13)" fill="#db5440"/>
+<use href="#ume" transform="translate(68 113) scale(.75)" fill="#fff"/>
+<path fill="#c69436" d="M240 104l11-4 4 11-11 4zM127 195l5-2 2 5-5 2zM291 34l7 4-4 7-7-4zM22 206l9 4-4 9-9-4z"/>
+</svg>

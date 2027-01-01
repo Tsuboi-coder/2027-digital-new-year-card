@@ -34,7 +34,7 @@
 <div class="waves"></div>
 </section>
 <section class="face back" aria-label="通信面" inert>
-<div class="sun" aria-hidden="true">
+<button class="sun" aria-label="羊のお正月遊び" aria-haspopup="dialog">
 <svg style="display:block" viewBox="0 0 100 100" fill="white">
   <!-- 白い羊毛と左右の巻き角 -->
   <path d="M33 28a10 10 0 0 1 11-8 10 10 0 0 1 16 1 10 10 0 0 1 10 10
@@ -50,7 +50,7 @@
     <path d="M38 52q3-5 6 0m12 0q3-5 6 0M47 59l3 2 3-2m-3 2v3m-5 1q3 2 5-1 2 3 5 1"/>
   </g>
 </svg>
-</div>
+</button>
 <div class="date">令和九年　元旦</div>
 <h1>謹賀新年</h1>
 <button class="album" type="button" aria-label="写真を一時停止">
@@ -69,6 +69,79 @@
 </div>
 <button id="flip"><span>年賀状をめくる</span>　⟳</button>
 </main>
+<dialog id="games" aria-labelledby="game-title">
+<svg viewBox="0 0 360 560" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fffaf0"/><stop offset=".8" stop-color="#ffdfac"/>
+    </linearGradient>
+    <g id="paddle" stroke="#78391f" stroke-width="2">
+      <path fill="#f2bc64" d="M-9 12L-18-36H18L9 12H4V35H-4V12Z"/>
+      <path fill="#c83928" stroke="none" d="M-7 9L-15-33H15L7 9Z"/>
+      <path fill="#fff5cf" stroke="none" d="M0-18C-15-30-13-7 0-15C-11-3 9-1 3-15C16-6 15-27 2-18C11-33-10-32 0-18"/>
+      <circle cy="-17" r="3" fill="#f6b841" stroke="none"/>
+    </g>
+    <g id="kite">
+      <path d="M-19 12Q-26 21-15 25T-19 38M19 12Q12 21 23 25T19 38" stroke="#ac3726" stroke-width="2" fill="none"/>
+      <path fill="#bd3726" stroke="#78391f" stroke-width="2" d="M-23-34H23V15H-23Z"/>
+      <path fill="#fff5cb" d="M0-32L21-10 0 13-21-10Z"/>
+      <text y="-3" font-size="17">福</text>
+    </g>
+    <g id="top">
+      <path d="M0-33V33" stroke="#794026" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-32-9H32Q28 13 0 24Q-28 13-32-9" fill="#bd3823"/>
+      <path d="M-29 0Q0 13 29 0L22 9Q0 19-22 9" fill="#164c4d"/>
+      <ellipse cy="-9" rx="32" ry="10" fill="#f8ba4b"/>
+      <ellipse cy="-9" rx="21" ry="6" fill="#bb3425"/>
+      <path d="M0-33V-10" stroke="#794026" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g id="shuttle">
+      <ellipse cy="-21" rx="6" ry="18" fill="#147570" transform="rotate(-28)"/>
+      <ellipse cy="-21" rx="6" ry="18" fill="#d19824" transform="rotate(28)"/>
+      <ellipse cy="-22" rx="6" ry="20" fill="#dc3827"/>
+      <circle r="8" fill="#302730" stroke="white" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H360V560H0Z"/>
+  <circle cx="280" cy="409" r="61" fill="#ed6950"/>
+  <path fill="#567f85" d="M-30 510Q92 447 143 366H181Q245 454 390 510Z"/>
+  <path fill="#fff" d="M102 418Q127 392 143 366H181L230 422 187 399 192 412 160 392 141 409 145 397Z"/>
+  <path stroke="#fff7dc" stroke-width="9" stroke-linecap="round" d="M-4 379H95M35 390H139M256 422H360M295 410H326"/>
+  <path fill="#215355" d="M0 465Q94 439 190 489Q290 436 360 449V560H0Z"/>
+  <g id="field" visibility="hidden">
+    <text id="score" x="180" y="92" font-size="25"></text>
+    <text id="hint" x="180" y="122" font-size="14"></text>
+    <g id="hane">
+      <rect x="22" y="316" width="316" height="72" rx="8" fill="#fffaf0" fill-opacity=".76" stroke="#ba8029" stroke-dasharray="5 4"/>
+      <use id="bat" href="#paddle"/>
+      <use id="bird" href="#shuttle"/>
+    </g>
+    <g id="tako">
+      <path id="rope" fill="none" stroke="#794026" stroke-width="1.5"/>
+      <use id="flying" href="#kite"/>
+      <path id="star" d="M0-19L6-6 20-5 10 5 12 19 0 12-12 19-10 5-20-5-6-6Z" fill="#ffbf24" stroke="#a55313" stroke-width="2"/>
+    </g>
+    <g id="koma">
+      <circle cx="180" cy="274" r="101" fill="#fff8eb" stroke="#ead3a8" stroke-width="16"/>
+      <path d="M115 197A101 101 0 0 1 245 197" fill="none" stroke="#c43529" stroke-width="16"/>
+      <use id="spinning" href="#top"/>
+      <circle id="marker" cx="180" cy="173" r="10" fill="#233e43" stroke="white" stroke-width="3"/>
+    </g>
+  </g>
+</svg>
+<header>
+  <button id="menu" type="button" hidden>‹ 遊び一覧</button>
+  <h2 id="game-title">お正月遊び</h2>
+  <button id="leave" type="button">年賀状へ</button>
+</header>
+<div id="choices">
+  <button data-game="hane"><svg viewBox="-42 -42 84 84" aria-hidden="true"><use href="#paddle" transform="rotate(22)"/></svg>羽根つき</button>
+  <button data-game="tako"><svg viewBox="-42 -42 84 84" aria-hidden="true"><use href="#kite" transform="rotate(12)"/></svg>凧揚げ</button>
+  <button data-game="koma"><svg viewBox="-42 -42 84 84" aria-hidden="true"><use href="#top" transform="rotate(-14)"/></svg>こま回し</button>
+</div>
+<button id="action" type="button" hidden></button>
+</dialog>
 <script src="config.js"></script>
 <script src="card.js"></script>
+<script src="games.js"></script>
 </html>

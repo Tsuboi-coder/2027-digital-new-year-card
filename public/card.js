@@ -38,7 +38,7 @@ function advance() {
 function schedule() {
   clearInterval(timer);
   $('.album').setAttribute('aria-label', playing ? '写真を一時停止' : '写真を再生');
-  if (reverse && playing && !document.hidden)
+  if (reverse && playing && !document.hidden && !$("#games").open)
     timer = setInterval(advance, Math.max(2, settings.seconds) * 1000);
 }
 function flip() {
